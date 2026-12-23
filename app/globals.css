@@ -377,3 +377,57 @@ a {
 .blog-preview ol {
   margin-left: 1rem;
 }
+
+/* 🎄 Jul – brukes av app/components/christmas */
+.xmas-scene { animation: fade-in 0.8s ease-out; }
+/* Kald rim langs kantene, pizzaen beholder varmen i midten */
+.xmas-frost {
+  background:
+    linear-gradient(to top, rgba(226, 240, 255, 0.5), rgba(226, 240, 255, 0) 16%),
+    radial-gradient(ellipse at center, rgba(8, 20, 40, 0.3) 35%, rgba(9, 30, 60, 0.72) 100%);
+}
+.xmas-card {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(110% 120% at 50% 0%, #a81c2a 0%, #7a101d 55%, #4d0913 100%) padding-box,
+    linear-gradient(135deg, #fff0c2, #c8932f 30%, #ffe6a3 50%, #a87420 75%, #ffeab5) border-box;
+  box-shadow: 0 0 50px rgba(255, 190, 90, 0.22), 0 20px 44px rgba(0, 0, 0, 0.55);
+  animation: xmas-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.xmas-snow {
+  position: absolute;
+  top: -13px;
+  left: -1.5%;
+  width: 103%;
+  height: 32px;
+  filter: drop-shadow(0 3px 3px rgba(40, 4, 12, 0.45));
+}
+.xmas-gold {
+  padding-bottom: 0.08em;
+  background: linear-gradient(180deg, #fff6d8 10%, #ffd978 50%, #e0a53a 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.xmas-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 15rem;
+  margin: 0.5rem auto;
+  color: #ffd978;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.xmas-divider::before, .xmas-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #ffd978); }
+.xmas-divider::after { transform: scaleX(-1); }
+.xmas-pop { animation: xmas-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes xmas-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-scene, .xmas-card, .xmas-pop { animation: none; }
+}
