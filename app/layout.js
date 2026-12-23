@@ -1,6 +1,7 @@
 import './globals.css'
 import Footer from '@/components/Footer'
 import { Providers } from './providers'
+import { getPhase } from './components/christmas/season'
 import Script from 'next/script'
 
 // Enable ISR with 1-hour revalidation for meta crawler
@@ -105,7 +106,7 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-37Y3JDY6X1');
           `}
         </Script>
-        <Providers>
+        <Providers christmasPhase={getPhase()}>
           <div className="flex flex-col min-h-screen">
             <main className="flex-grow">
               {children}

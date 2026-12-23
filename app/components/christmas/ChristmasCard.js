@@ -1,6 +1,6 @@
 'use client';
 
-import { useChristmasPhase } from './season';
+import { useChristmasPhase } from './SeasonProvider';
 
 // Snø som ligger på overkanten av boksen
 function SnowEdge() {

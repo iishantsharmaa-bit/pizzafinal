@@ -5,7 +5,13 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 // Kameraet er satt slik at 1 enhet = 1 piksel i planet z = 0.
 const FOV = 40;
 const TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-const rand = (a, b) => a + Math.random() * (b - a);
+// Fast startverdi: første bilde blir likt stillbildet i public/images/christmas
+let seed = 1;
+const random = () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+const rand = (a, b) => a + random() * (b - a);
 
 function canvasTexture(size, paint) {
   const c = document.createElement('canvas');
@@ -149,6 +155,7 @@ export function mountWinter(canvas) {
 
   function build(w, h) {
     clear();
+    seed = 20261224;
     const small = w < 1024;
     const camZ = h / 2 / TAN;
     scene = new THREE.Scene();
@@ -178,7 +185,7 @@ export function mountWinter(canvas) {
     );
     for (let i = 0; i < n; i++) {
       const x = -w / 2 - 40 + (i / n) * (w + 80);
-      const a = Math.random() * Math.PI * 2;
+      const a = random() * Math.PI * 2;
       const len = rand(18, 34) * k;
       dir.set(rand(-0.9, 0.9), Math.sin(a), Math.cos(a)).normalize();
       m.position.set(x, garlandY(x), 0).addScaledVector(dir, len / 2);
@@ -186,7 +193,7 @@ export function mountWinter(canvas) {
       m.scale.set(1, len, 1);
       m.updateMatrix();
       needles.setMatrixAt(i, m.matrix);
-      if (dir.y > 0.45 && Math.random() < 0.45) color.set('#cfe0f2');
+      if (dir.y > 0.45 && random() < 0.45) color.set('#cfe0f2');
       else color.setHSL(rand(0.36, 0.42), 0.55, rand(0.05, 0.15));
       needles.setColorAt(i, color);
     }
@@ -205,7 +212,7 @@ export function mountWinter(canvas) {
       halo.scale.setScalar(40 * k);
       halo.position.copy(bulb.position);
       scene.add(bulb, halo);
-      lights.push({ halo, phase: Math.random() * 6.28, speed: rand(0.8, 2) });
+      lights.push({ halo, phase: random() * 6.28, speed: rand(0.8, 2) });
     }
 
     // Pynt som henger og svinger
@@ -301,11 +308,13 @@ export function mountWinter(canvas) {
 
   let raf = 0;
   let last = 0;
+  let elapsed = 0;
   let visible = true;
   const frame = (now) => {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    update(now / 1000, dt);
+    elapsed += dt;
+    update(elapsed, dt);
     renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   };
@@ -327,7 +336,7 @@ export function mountWinter(canvas) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 1024 ? 2 : 1.75));
     renderer.setSize(w, h, false);
     build(w, h);
-    update(0, 0);
+    update(elapsed, 0);
     renderer.render(scene, camera);
   };
 
