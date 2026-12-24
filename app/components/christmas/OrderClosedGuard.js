@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getPhase } from './season';
 
-// Alle lenker til bestillingssystemet
-const ORDER_LINK_SELECTOR = 'a[href*="foodbooking.com"]';
+// Alle lenker til bestillingssystemet, unntatt de merket data-allow-closed (View Deals / View Menu)
+const ORDER_LINK_SELECTOR = 'a[href*="foodbooking.com"]:not([data-allow-closed])';
 
 export default function OrderClosedGuard() {
   const [open, setOpen] = useState(false);

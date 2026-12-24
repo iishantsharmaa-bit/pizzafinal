@@ -55,12 +55,12 @@ export default function Home() {
             <ChristmasCard />
 
             <div className="flex flex-row gap-3 md:gap-4 justify-center items-center mb-4 md:mb-6">
-              <a href="https://www.foodbooking.com/api/fb/de_m1v" target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none">
+              <a data-allow-closed href="https://www.foodbooking.com/api/fb/de_m1v" target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none">
                 <button className="w-full sm:w-auto bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-gray-900 whitespace-nowrap px-4 sm:px-8 md:px-10 py-3 md:py-4 rounded-full text-base md:text-lg font-bold shadow-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-yellow-500/50 active:scale-95">
                   View Deals 🏷️
                 </button>
               </a>
-              <a href="https://www.foodbooking.com/api/fb/de_m1v" target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none">
+              <a data-allow-closed href="https://www.foodbooking.com/api/fb/de_m1v" target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none">
                 <button className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white whitespace-nowrap px-4 sm:px-8 md:px-10 py-3 md:py-4 rounded-full text-base md:text-lg font-bold shadow-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-red-500/50 active:scale-95">
                   {t('home.viewMenu')} 📋
                 </button>
